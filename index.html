@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPAJAK OFG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#E6E6FA;
+  --bg2:#EDE9F8;
+  --bg3:#F4F1FC;
+  --bg4:#FAF8FF;
+  --border:#C9BEE8;
+  --border2:#A98BBD;
+  --text:#301934;
+  --text2:#6B4B7A;
+  --text3:#9B7AAE;
+  --plum:#8E4585;
+  --plum2:#6B2F64;
+  --plum3:#F0E6F6;
+  --violet:#301934;
+  --violet2:#4A2558;
+  --lilac:#B99CCC;
+  --mint:#7B5EA7;
+  --rose:#C06FA0;
+  --white:#FFFFFF;
+  --r4:4px;--r8:8px;--r12:12px;--r16:16px;--r24:24px;--r32:32px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");opacity:0.5;pointer-events:none;z-index:0}
+
+.navbar{position:sticky;top:0;z-index:200;background:rgba(230,230,250,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1140px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:34px;height:34px;background:var(--plum);border-radius:var(--r8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;box-shadow:0 2px 8px rgba(142,69,133,0.3)}
+.logo-text{font-family:'Playfair Display',serif;font-weight:900;font-size:1.15rem;color:var(--violet);letter-spacing:-0.02em}
+.logo-text span{color:var(--plum)}
+.nav-pills{display:flex;gap:2px;background:rgba(255,255,255,0.5);border:1px solid var(--border);border-radius:var(--r32);padding:4px}
+.tab{background:none;border:none;color:var(--text2);font-family:'Nunito',sans-serif;font-size:0.83rem;font-weight:600;padding:7px 16px;border-radius:var(--r32);cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.tab:hover{color:var(--violet);background:rgba(142,69,133,0.07)}
+.tab.active{color:#fff;background:var(--plum);box-shadow:0 2px 8px rgba(142,69,133,0.25)}
+
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+.container{max-width:1140px;margin:0 auto;padding:0 2rem}
+
+.hero{padding:6rem 0 5rem;position:relative;overflow:hidden}
+.hero-bg-blob{position:absolute;top:-180px;right:-180px;width:640px;height:640px;background:radial-gradient(circle,rgba(142,69,133,0.1) 0%,transparent 70%);pointer-events:none}
+.hero-bg-blob2{position:absolute;bottom:-80px;left:-80px;width:480px;height:480px;background:radial-gradient(circle,rgba(48,25,52,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--plum3);border:1px solid rgba(142,69,133,0.25);color:var(--plum);font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;padding:5px 14px;border-radius:var(--r32);margin-bottom:2rem}
+.hero-tag::before{content:'';width:6px;height:6px;background:var(--plum);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(3rem,6vw,5rem);line-height:1.0;letter-spacing:-0.03em;margin-bottom:1.5rem;color:var(--violet)}
+.hero h1 .line-em{display:block;color:var(--plum)}
+.hero h1 .line-slash{color:var(--text2)}
+.hero-desc{color:var(--text2);font-size:1.05rem;font-weight:400;line-height:1.75;max-width:520px;margin-bottom:2.5rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:4rem}
+.btn-acid{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.9rem;padding:13px 26px;border-radius:var(--r8);border:none;cursor:pointer;transition:all 0.2s;text-decoration:none;box-shadow:0 4px 16px rgba(142,69,133,0.28)}
+.btn-acid:hover{background:var(--plum2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(142,69,133,0.38)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.55);color:var(--violet);font-family:'Nunito',sans-serif;font-weight:600;font-size:0.9rem;padding:13px 26px;border-radius:var(--r8);border:1px solid var(--border2);cursor:pointer;transition:all 0.2s;text-decoration:none}
+.btn-ghost:hover{border-color:var(--plum);background:var(--plum3);color:var(--plum)}
+.hero-stats{display:flex;gap:0;border:1px solid var(--border);border-radius:var(--r16);background:rgba(255,255,255,0.6);overflow:hidden;box-shadow:0 4px 24px rgba(142,69,133,0.08)}
+.hstat{flex:1;padding:1.5rem;border-right:1px solid var(--border);transition:background 0.2s}
+.hstat:last-child{border-right:none}
+.hstat:hover{background:var(--plum3)}
+.hstat-val{font-family:'Playfair Display',serif;font-weight:900;font-size:1.8rem;color:var(--plum);line-height:1;margin-bottom:4px;letter-spacing:-0.02em}
+.hstat-label{font-size:0.78rem;color:var(--text2);font-weight:500}
+
+.features{padding:4rem 0}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--plum);margin-bottom:0.75rem}
+.section-title{font-family:'Playfair Display',serif;font-weight:900;font-size:2rem;letter-spacing:-0.03em;margin-bottom:0.5rem;color:var(--violet)}
+.section-sub{color:var(--text2);font-size:0.92rem;margin-bottom:2.5rem}
+.fcard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r16);overflow:hidden;box-shadow:0 4px 24px rgba(142,69,133,0.07)}
+.fcard{background:rgba(255,255,255,0.7);padding:2rem 1.75rem;cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden}
+.fcard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(142,69,133,0.05),transparent);opacity:0;transition:opacity 0.25s}
+.fcard:hover{background:var(--plum3)}
+.fcard:hover::after{opacity:1}
+.fcard-dot{width:38px;height:38px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:1.25rem;flex-shrink:0}
+.dot-acid{background:var(--plum3);color:var(--plum)}
+.dot-pink{background:rgba(192,111,160,0.12);color:var(--rose)}
+.dot-cyan{background:rgba(123,94,167,0.1);color:var(--mint)}
+.dot-orange{background:rgba(142,69,133,0.08);color:var(--plum2)}
+.dot-purple{background:rgba(48,25,52,0.08);color:var(--violet2)}
+.fcard h3{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;margin-bottom:0.4rem;color:var(--violet)}
+.fcard p{font-size:0.82rem;color:var(--text2);line-height:1.65;font-weight:400}
+.fcard-arrow{margin-top:1rem;font-size:0.75rem;font-weight:700;color:var(--plum);opacity:0;transform:translateX(-4px);transition:all 0.2s;font-family:'JetBrains Mono',monospace}
+.fcard:hover .fcard-arrow{opacity:1;transform:translateX(0)}
+
+.page-header{padding:3.5rem 0 2.5rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(142,69,133,0.06) 0%,transparent 70%);pointer-events:none}
+.page-body{padding:2.5rem 0 5rem}
+
+.acc-list{display:flex;flex-direction:column;gap:10px}
+.accordion{background:rgba(255,255,255,0.65);border:1px solid var(--border);border-radius:var(--r12);overflow:hidden;transition:border-color 0.2s;box-shadow:0 2px 8px rgba(142,69,133,0.05)}
+.accordion.open{border-color:var(--border2)}
+.acc-head{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;cursor:pointer;user-select:none;transition:background 0.15s;gap:12px}
+.acc-head:hover{background:var(--plum3)}
+.acc-left{display:flex;align-items:center;gap:12px}
+.acc-ico{width:34px;height:34px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.acc-title{font-family:'Playfair Display',serif;font-weight:700;font-size:0.92rem;color:var(--violet)}
+.acc-chev{color:var(--text2);font-size:16px;transition:transform 0.3s;flex-shrink:0}
+.accordion.open .acc-chev{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 1.5rem 1.5rem;border-top:1px solid var(--border)}
+.accordion.open .acc-body{display:block}
+.acc-body p{font-size:0.875rem;color:var(--text2);line-height:1.75;padding-top:1rem;font-weight:400}
+
+.tx-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:1rem;border-radius:var(--r8);overflow:hidden}
+.tx-table thead tr{background:var(--plum3)}
+.tx-table th{padding:10px 14px;text-align:left;font-family:'Playfair Display',serif;font-weight:700;font-size:0.75rem;letter-spacing:0.04em;color:var(--plum2)}
+.tx-table th:last-child,.tx-table td:last-child{text-align:right}
+.tx-table td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text2);font-size:0.82rem}
+.tx-table td.rate{color:var(--plum);font-family:'JetBrains Mono',monospace;font-weight:600}
+.tx-table tbody tr:last-child td{border-bottom:none}
+.tx-table tbody tr:hover td{background:var(--plum3);color:var(--violet)}
+.tax-note{margin-top:1rem;padding:0.75rem 1rem;background:rgba(142,69,133,0.07);border:1px solid rgba(142,69,133,0.2);border-radius:var(--r8);font-size:0.8rem;color:var(--plum2);line-height:1.6}
+
+.calc-tabs{display:flex;gap:4px;margin-bottom:2rem;background:rgba(255,255,255,0.5);border:1px solid var(--border);border-radius:var(--r12);padding:4px;overflow-x:auto}
+.ctab{flex:1;min-width:0;background:none;border:none;color:var(--text2);font-family:'Nunito',sans-serif;font-size:0.82rem;font-weight:600;padding:9px 14px;border-radius:var(--r8);cursor:pointer;transition:all 0.2s;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:6px}
+.ctab:hover{color:var(--violet)}
+.ctab.active{color:#fff;background:var(--plum);box-shadow:0 2px 8px rgba(142,69,133,0.25)}
+.calc-panel{display:none}
+.calc-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:700px){.calc-panel.active{grid-template-columns:1fr}}
+.calc-card{background:rgba(255,255,255,0.72);border:1px solid var(--border);border-radius:var(--r16);padding:2rem;position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(142,69,133,0.07)}
+.calc-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(142,69,133,0.05),transparent);pointer-events:none}
+.calc-head{display:flex;align-items:center;gap:12px;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.calc-ico{width:38px;height:38px;background:var(--plum3);border-radius:var(--r8);display:flex;align-items:center;justify-content:center;color:var(--plum);font-size:18px}
+.calc-title{font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;letter-spacing:-0.02em;color:var(--violet)}
+.calc-subtitle{font-size:0.75rem;color:var(--text2);margin-top:2px}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--text2);text-transform:uppercase;margin-bottom:6px}
+.fg input,.fg select{width:100%;padding:10px 14px;background:rgba(255,255,255,0.8);border:1px solid var(--border);border-radius:var(--r8);font-family:'Nunito',sans-serif;font-size:0.9rem;color:var(--text);outline:none;appearance:none;transition:border-color 0.2s}
+.fg input:focus,.fg select:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(142,69,133,0.1)}
+.fg input::placeholder{color:var(--text3)}
+.sw{position:relative}
+.sw::after{content:'\ea76';font-family:tabler-icons;position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text2);pointer-events:none;font-size:15px}
+.sw select{padding-right:36px}
+.btn-calc{width:100%;background:var(--plum);color:#fff;border:none;border-radius:var(--r8);padding:12px;font-family:'Playfair Display',serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:0.25rem;letter-spacing:-0.01em;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(142,69,133,0.25)}
+.btn-calc:hover{background:var(--plum2);transform:translateY(-1px);box-shadow:0 6px 16px rgba(142,69,133,0.35)}
+.res-box{display:none;margin-top:1.25rem}
+.res-box.show{display:block}
+.res-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.85rem}
+.res-row:last-child{border-bottom:none}
+.res-lbl{color:var(--text2)}
+.res-val{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--violet);font-size:0.82rem}
+.res-total{background:var(--plum3);border:1px solid rgba(142,69,133,0.25);border-radius:var(--r12);padding:1.1rem 1.25rem;margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center}
+.res-total-lbl{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--plum2);text-transform:uppercase}
+.res-total-val{font-family:'Playfair Display',serif;font-weight:900;font-size:1.5rem;color:var(--plum);letter-spacing:-0.02em}
+.res-tag{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:4px 10px;border-radius:var(--r32);background:rgba(142,69,133,0.07);color:var(--mint);border:1px solid rgba(142,69,133,0.18)}
+
+.ppn-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:700px){.ppn-row{grid-template-columns:1fr}}
+
+.steps-wrap{display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:1.25rem;position:relative;padding-bottom:1px}
+.step::after{content:'';position:absolute;left:20px;top:44px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--border2),transparent);z-index:0}
+.step:last-child::after{display:none}
+.step-num{width:40px;height:40px;background:var(--plum3);border:1px solid var(--border2);color:var(--plum);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1rem;flex-shrink:0;position:relative;z-index:1}
+.step-card{background:rgba(255,255,255,0.65);border:1px solid var(--border);border-radius:var(--r12);padding:1.25rem 1.5rem;flex:1;margin-bottom:12px;transition:border-color 0.2s}
+.step-card:hover{border-color:var(--border2)}
+.step-card strong{display:block;font-family:'Playfair Display',serif;font-weight:700;font-size:0.92rem;color:var(--violet);margin-bottom:0.3rem}
+.step-card p{font-size:0.85rem;color:var(--text2);line-height:1.65;font-weight:400}
+.info-banner{background:rgba(255,255,255,0.65);border:1px solid var(--border2);border-left:3px solid var(--plum);border-radius:var(--r12);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;margin-top:2rem}
+.info-ico{width:40px;height:40px;background:var(--plum3);border-radius:var(--r8);display:flex;align-items:center;justify-content:center;color:var(--plum);font-size:18px;flex-shrink:0}
+.info-txt{font-size:0.875rem;color:var(--text2);line-height:1.6}
+.info-txt strong{color:var(--violet)}
+
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:2.5rem}
+.tip-card{background:rgba(255,255,255,0.65);border:1px solid var(--border);border-radius:var(--r12);padding:1.25rem 1.5rem;border-left:3px solid}
+.tip-card.acid{border-left-color:var(--plum)}
+.tip-card.pink{border-left-color:var(--rose)}
+.tip-card.cyan{border-left-color:var(--mint)}
+.tip-card h4{font-family:'Playfair Display',serif;font-weight:700;font-size:0.88rem;margin-bottom:0.4rem;color:var(--violet)}
+.tip-card p{font-size:0.8rem;color:var(--text2);line-height:1.6}
+
+.disclaimer{display:flex;align-items:center;gap:8px;margin-top:2rem;padding:0.875rem 1.25rem;background:rgba(255,255,255,0.5);border:1px solid var(--border);border-radius:var(--r8);font-size:0.78rem;color:var(--text2)}
+.disclaimer i{color:var(--plum);flex-shrink:0}
+
+footer{background:rgba(255,255,255,0.5);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.78rem;color:var(--text2);position:relative;z-index:1}
+footer strong{color:var(--plum)}
+footer a{color:var(--mint);text-decoration:none}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;padding:3px 8px;border-radius:var(--r32);letter-spacing:0.04em}
+.badge-new{background:rgba(192,111,160,0.12);color:var(--rose);border:1px solid rgba(192,111,160,0.25)}
+.badge-update{background:rgba(142,69,133,0.1);color:var(--mint);border:1px solid rgba(142,69,133,0.2)}
+
+@media(max-width:700px){
+  .nav-pills{gap:0}
+  .tab{padding:7px 10px;font-size:0.75rem}
+  .hero{padding:4rem 0 3rem}
+  .hero-stats{flex-direction:column}
+  .hstat{border-right:none;border-bottom:1px solid var(--border)}
+  .hstat:last-child{border-bottom:none}
+}
+
+.ter-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:2px 8px;border-radius:var(--r32);background:var(--plum3);color:var(--plum);border:1px solid rgba(142,69,133,0.2)}
+
+.res-total.green{background:rgba(80,180,130,0.1);border-color:rgba(80,180,130,0.25)}
+.res-total.green .res-total-lbl{color:rgba(60,150,100,0.9)}
+.res-total.green .res-total-val{color:#2d9b6a}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark"><i class="ti ti-building-bank"></i></div>
+      <span class="logo-text">SIPAJAK OFG</span>
+    </a>
+    <nav class="nav-pills">
+      <button class="tab active" data-page="beranda">Beranda</button>
+      <button class="tab" data-page="edukasi">Edukasi</button>
+      <button class="tab" data-page="kalkulator">Kalkulator</button>
+      <button class="tab" data-page="tips">Tips &amp; SPT</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- BERANDA -->
+<section id="beranda" class="page active">
+  <div class="hero">
+    <div class="hero-bg-blob"></div>
+    <div class="hero-bg-blob2"></div>
+    <div class="container">
+      <div class="hero-tag"><i class="ti ti-shield-check"></i> DIBUAT OLEH OSA FEBRINA GATARA</div>
+      <h1>Dari Bingung<br><span class="line-em">Jadi Paham<br><span class="line-slash">PAJAK</span></h1>
+      <p class="hero-desc">Belajar pajak jadi lebih mudah. Mulai dari materi perpajakan, kalkulator TER PPh 21, PPN 12%, PPh Unifikasi, sampai panduan pelaporan SPT, semuanya bisa diakses gratis dalam satu website.</p>
+      <div class="hero-cta">
+        <button class="btn-acid" data-goto="kalkulator"><i class="ti ti-calculator"></i> Mulai Hitung Pajak</button>
+        <button class="btn-ghost" data-goto="edukasi"><i class="ti ti-book-2"></i> Pelajari Dulu</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-val">Rp 54 jt</div><div class="hstat-label">PTKP lajang per tahun</div></div>
+        <div class="hstat"><div class="hstat-val">12%</div><div class="hstat-label">Tarif PPN 2025</div></div>
+        <div class="hstat"><div class="hstat-val">0.5%</div><div class="hstat-label">PPh Final UMKM dari omzet</div></div>
+        <div class="hstat"><div class="hstat-val">5–35%</div><div class="hstat-label">Tarif progresif PPh 21</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="features">
+    <div class="container">
+      <p class="section-label">Layanan Kami</p>
+      <h2 class="section-title">Semua dalam satu portal</h2>
+      <p class="section-sub">Dari edukasi hingga kalkulasi pajak otomatis, semuanya gratis.</p>
+      <div class="fcard-grid">
+        <div class="fcard" data-goto="kalkulator"><div class="fcard-dot dot-acid"><i class="ti ti-trending-up"></i></div><h3>PPh 21 + TER Bulanan</h3><p>Hitung pajak bulanan dengan metode TER sesuai PMK 168/2023.</p><div class="fcard-arrow">→ Coba hitung</div></div>
+        <div class="fcard" data-goto="kalkulator"><div class="fcard-dot dot-pink"><i class="ti ti-receipt-2"></i></div><h3>PPN 12% <span class="badge badge-update">2025</span></h3><p>Kalkulator PPN tarif terbaru 12% dengan DPP 11/12 sesuai PMK 131/2024.</p><div class="fcard-arrow">→ Coba hitung</div></div>
+        <div class="fcard" data-goto="kalkulator"><div class="fcard-dot dot-cyan"><i class="ti ti-file-invoice"></i></div><h3>PPh Unifikasi <span class="badge badge-new">Baru</span></h3><p>Hitung PPh 23, 26, 4(2) dalam satu kalkulator.</p><div class="fcard-arrow">→ Coba hitung</div></div>
+        <div class="fcard" data-goto="kalkulator"><div class="fcard-dot dot-orange"><i class="ti ti-building-store"></i></div><h3>PPh Final UMKM</h3><p>PPh Final 0.5% untuk omzet di bawah Rp 4,8 M sesuai PP 55/2022.</p><div class="fcard-arrow">→ Coba hitung</div></div>
+        <div class="fcard" data-goto="tips"><div class="fcard-dot dot-purple"><i class="ti ti-checklist"></i></div><h3>Panduan SPT e-Filing</h3><p>Langkah demi langkah lapor SPT Tahunan via Coretax.</p><div class="fcard-arrow">→ Lihat panduan</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUKASI -->
+<section id="edukasi" class="page">
+  <div class="page-header">
+    <div class="container">
+      <p class="section-label">Dasar Perpajakan</p>
+      <h2 class="section-title">Edukasi Pajak Indonesia</h2>
+      <p class="section-sub">Pahami aturan pajak terkini dalam bahasa yang mudah dimengerti.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="container">
+      <div class="acc-list">
+
+        <div class="accordion open">
+          <div class="acc-head">
+            <div class="acc-left"><div class="acc-ico dot-acid"><i class="ti ti-user-check"></i></div><span class="acc-title">PPh 21 — Pajak Orang Pribadi (Tarif Progresif)</span></div>
+            <i class="ti ti-chevron-down acc-chev"></i>
+          </div>
+          <div class="acc-body">
+            <p>PPh 21 dikenakan atas gaji, honorarium, dan penghasilan lain orang pribadi. Berdasarkan UU HPP No. 7/2021:</p>
+            <table class="tx-table">
+              <thead><tr><th>Lapisan PKP per tahun</th><th>Tarif</th></tr></thead>
+              <tbody>
+                <tr><td>s.d. Rp 60 juta</td><td class="rate">5%</td></tr>
+                <tr><td>Rp 60 juta – Rp 250 juta</td><td class="rate">15%</td></tr>
+                <tr><td>Rp 250 juta – Rp 500 juta</td><td class="rate">25%</td></tr>
+                <tr><td>Rp 500 juta – Rp 5 miliar</td><td class="rate">30%</td></tr>
+                <tr><td>Di atas Rp 5 miliar</td><td class="rate">35%</td></tr>
+              </tbody>
+            </table>
+            <div class="tax-note">⚡ Biaya jabatan max Rp 500.000/bulan (Rp 6.000.000/tahun) untuk karyawan. Iuran pensiun &amp; BPJS yang dibayar pegawai juga dapat dikurangkan.</div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="acc-head">
+            <div class="acc-left"><div class="acc-ico" style="background:rgba(123,94,167,0.1);color:var(--mint)"><i class="ti ti-calendar-stats"></i></div><span class="acc-title">TER — Tarif Efektif Rata-rata (PMK 168/2023)</span></div>
+            <i class="ti ti-chevron-down acc-chev"></i>
+          </div>
+          <div class="acc-body">
+            <p>Berlaku mulai <strong>1 Januari 2024</strong>, metode TER digunakan untuk pemotongan PPh 21 bulanan (Januari–November). Desember dihitung menggunakan tarif progresif normal.</p>
+            <table class="tx-table" style="margin-top:0.75rem">
+              <thead><tr><th>Kategori</th><th>Status PTKP</th></tr></thead>
+              <tbody>
+                <tr><td><span class="ter-badge">TER A</span></td><td>TK/0, TK/1, K/0</td></tr>
+                <tr><td><span class="ter-badge">TER B</span></td><td>TK/2, TK/3, K/1, K/2</td></tr>
+                <tr><td><span class="ter-badge">TER C</span></td><td>K/3</td></tr>
+              </tbody>
+            </table>
+            <div class="tax-note">ℹ️ Dasar hukum: PMK No. 168/PMK.03/2023 tentang tata cara pemotongan PPh 21 dengan TER.</div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="acc-head">
+            <div class="acc-left"><div class="acc-ico" style="background:rgba(192,111,160,0.1);color:var(--rose)"><i class="ti ti-receipt-2"></i></div><span class="acc-title">PPN 12% — Pajak Pertambahan Nilai (PMK 131/2024)</span></div>
+            <i class="ti ti-chevron-down acc-chev"></i>
+          </div>
+          <div class="acc-body">
+            <p>Tarif PPN naik menjadi <strong>12%</strong> mulai 1 Januari 2025 (dari sebelumnya 11%). Berdasarkan PMK 131/2024, DPP dihitung sebesar <strong>11/12 dari nilai transaksi</strong> sehingga beban PPN efektif tetap setara 11%.</p>
+            <table class="tx-table">
+              <thead><tr><th>Objek PPN</th><th>Tarif</th></tr></thead>
+              <tbody>
+                <tr><td>Penyerahan BKP/JKP umum</td><td class="rate">12% × DPP (11/12)</td></tr>
+                <tr><td>Ekspor BKP Berwujud &amp; Tidak Berwujud</td><td class="rate">0%</td></tr>
+                <tr><td>Ekspor JKP</td><td class="rate">0%</td></tr>
+                <tr><td>Barang pokok, pendidikan, kesehatan, angkutan umum</td><td class="rate">0% (dibebaskan)</td></tr>
+              </tbody>
+            </table>
+            <div class="tax-note">⚡ PKP wajib memungut PPN jika omzet melebihi Rp 4,8 miliar per tahun. Formula: PPN = 12% × (11/12 × Nilai Transaksi).</div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="acc-head">
+            <div class="acc-left"><div class="acc-ico" style="background:rgba(142,69,133,0.1);color:var(--plum2)"><i class="ti ti-file-invoice"></i></div><span class="acc-title">PPh Unifikasi — PPh 23, 26, 4(2) &amp; Lainnya</span></div>
+            <i class="ti ti-chevron-down acc-chev"></i>
+          </div>
+          <div class="acc-body">
+            <p>PPh Unifikasi meliputi pajak yang dipotong oleh pemberi penghasilan:</p>
+            <table class="tx-table">
+              <thead><tr><th>Jenis PPh</th><th>Objek</th><th>Tarif</th></tr></thead>
+              <tbody>
+                <tr><td>PPh 23</td><td>Dividen, bunga, royalti, sewa, jasa (NPWP)</td><td class="rate">15% / 2%</td></tr>
+                <tr><td>PPh 23 (no NPWP)</td><td>Sama, tapi tidak ber-NPWP</td><td class="rate">30% / 4%</td></tr>
+                <tr><td>PPh 26</td><td>Penghasilan WP Luar Negeri</td><td class="rate">20% (atau P3B)</td></tr>
+                <tr><td>PPh 4(2)</td><td>Sewa tanah/bangunan, deposito, hadiah</td><td class="rate">10% / 20%</td></tr>
+                <tr><td>PPh 15</td><td>Pelayaran, penerbangan internasional</td><td class="rate">1.8% – 2.64%</td></tr>
+              </tbody>
+            </table>
+            <div class="tax-note">ℹ️ Pelaporan menggunakan e-Bupot Unifikasi DJP.</div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="acc-head">
+            <div class="acc-left"><div class="acc-ico" style="background:rgba(48,25,52,0.08);color:var(--violet2)"><i class="ti ti-building-store"></i></div><span class="acc-title">PPh Final 0.5% — UMKM (PP 55/2022)</span></div>
+            <i class="ti ti-chevron-down acc-chev"></i>
+          </div>
+          <div class="acc-body">
+            <p>UMKM dengan omzet di bawah Rp 4,8 miliar per tahun dikenai tarif <strong>0,5% dari omzet bruto</strong>.</p>
+            <table class="tx-table">
+              <thead><tr><th>Status WP</th><th>Omzet Setahun</th><th>PPh</th></tr></thead>
+              <tbody>
+                <tr><td>Orang Pribadi</td><td>≤ Rp 500 juta</td><td class="rate">0% (bebas)</td></tr>
+                <tr><td>Orang Pribadi</td><td>Rp 500 jt – Rp 4,8 M</td><td class="rate">0.5%</td></tr>
+                <tr><td>Badan (CV/Firma)</td><td>≤ Rp 4,8 M</td><td class="rate">0.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <div class="acc-head">
+            <div class="acc-left"><div class="acc-ico dot-acid"><i class="ti ti-id-badge"></i></div><span class="acc-title">PTKP — Penghasilan Tidak Kena Pajak 2024</span></div>
+            <i class="ti ti-chevron-down acc-chev"></i>
+          </div>
+          <div class="acc-body">
+            <table class="tx-table">
+              <thead><tr><th>Kode</th><th>Status</th><th>PTKP/tahun</th></tr></thead>
+              <tbody>
+                <tr><td>TK/0</td><td>Lajang, 0 tanggungan</td><td class="rate">Rp 54.000.000</td></tr>
+                <tr><td>TK/1</td><td>Lajang, 1 tanggungan</td><td class="rate">Rp 58.500.000</td></tr>
+                <tr><td>TK/2</td><td>Lajang, 2 tanggungan</td><td class="rate">Rp 63.000.000</td></tr>
+                <tr><td>TK/3</td><td>Lajang, 3 tanggungan</td><td class="rate">Rp 67.500.000</td></tr>
+                <tr><td>K/0</td><td>Kawin, 0 tanggungan</td><td class="rate">Rp 58.500.000</td></tr>
+                <tr><td>K/1</td><td>Kawin, 1 tanggungan</td><td class="rate">Rp 63.000.000</td></tr>
+                <tr><td>K/2</td><td>Kawin, 2 tanggungan</td><td class="rate">Rp 67.500.000</td></tr>
+                <tr><td>K/3</td><td>Kawin, 3 tanggungan</td><td class="rate">Rp 72.000.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KALKULATOR -->
+<section id="kalkulator" class="page">
+  <div class="page-header">
+    <div class="container">
+      <p class="section-label">Estimasi Otomatis</p>
+      <h2 class="section-title">Kalkulator Pajak</h2>
+      <p class="section-sub">Pilih jenis pajak, isi data, dan dapatkan estimasi instan.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="container">
+      <div class="calc-tabs">
+        <button class="ctab active" data-calc="ter"><i class="ti ti-calendar-stats"></i> TER Bulanan</button>
+        <button class="ctab" data-calc="pph21"><i class="ti ti-user"></i> PPh 21 Tahunan</button>
+        <button class="ctab" data-calc="ppn"><i class="ti ti-receipt-2"></i> PPN 12%</button>
+        <button class="ctab" data-calc="unifikasi"><i class="ti ti-file-invoice"></i> PPh Unifikasi</button>
+        <button class="ctab" data-calc="umkm"><i class="ti ti-building-store"></i> UMKM</button>
+      </div>
+
+      <!-- TER -->
+      <div class="calc-panel active" id="cp-ter">
+        <div class="calc-card">
+          <div class="calc-head">
+            <div class="calc-ico"><i class="ti ti-calendar-stats"></i></div>
+            <div><div class="calc-title">TER Bulanan (PPh 21)</div><div class="calc-subtitle">PMK 168/2023 — berlaku mulai Jan 2024</div></div>
+          </div>
+          <div class="fg"><label>Penghasilan bruto per bulan (Rp)</label><input type="number" id="ter-bruto" placeholder="Contoh: 10000000"></div>
+          <div class="fg"><label>Status PTKP</label><div class="sw"><select id="ter-ptkp">
+            <option value="TK0|54000000">TK/0 — Lajang</option>
+            <option value="TK1|58500000">TK/1 — Lajang, 1 tanggungan</option>
+            <option value="TK2|63000000">TK/2 — Lajang, 2 tanggungan</option>
+            <option value="TK3|67500000">TK/3 — Lajang, 3 tanggungan</option>
+            <option value="K0|58500000">K/0 — Kawin, 0 tanggungan</option>
+            <option value="K1|63000000">K/1 — Kawin, 1 tanggungan</option>
+            <option value="K2|67500000">K/2 — Kawin, 2 tanggungan</option>
+            <option value="K3|72000000">K/3 — Kawin, 3 tanggungan</option>
+          </select></div></div>
+          <div class="fg"><label>Bulan pemotongan</label><div class="sw"><select id="ter-bulan">
+            <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+            <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+            <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+            <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+          </select></div></div>
+          <div class="fg"><label>Total PPh 21 dipotong Jan–Nov (opsional, untuk Desember)</label><input type="number" id="ter-ytd" placeholder="Isi hanya jika bulan = Desember"></div>
+          <button class="btn-calc" onclick="hitungTER()"><i class="ti ti-calculator"></i> Hitung TER Bulanan</button>
+          <div class="res-box" id="res-ter"></div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-head">
+            <div class="calc-ico" style="background:rgba(123,94,167,0.1);color:var(--mint)"><i class="ti ti-info-circle"></i></div>
+            <div><div class="calc-title">Tentang Metode TER</div><div class="calc-subtitle">Cara kerja pemotongan baru</div></div>
+          </div>
+          <p style="font-size:0.85rem;color:var(--text2);line-height:1.75">Metode TER digunakan untuk pemotongan PPh 21 <strong style="color:var(--violet)">bulan Januari s.d. November</strong>. Tarif TER adalah persentase tetap berdasarkan penghasilan bruto dan status PTKP.</p>
+          <div style="margin-top:1.25rem;padding:1rem;background:var(--plum3);border:1px solid rgba(142,69,133,0.15);border-radius:var(--r8)">
+            <p style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--plum2);margin-bottom:8px">FORMULA TER</p>
+            <p style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--violet);line-height:1.8">PPh 21 Bulan = <span style="color:var(--plum)">Bruto × TER%</span><br>TER% dari tabel PMK 168/2023</p>
+          </div>
+          <div style="margin-top:1.25rem;padding:1rem;background:rgba(192,111,160,0.07);border:1px solid rgba(192,111,160,0.18);border-radius:var(--r8)">
+            <p style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--rose);margin-bottom:8px">BULAN DESEMBER</p>
+            <p style="font-size:0.82rem;color:var(--text2);line-height:1.6">Dihitung dengan tarif progresif normal: <strong style="color:var(--violet)">PPh Des = PPh Tahunan − Total Jan–Nov</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PPH 21 -->
+      <div class="calc-panel" id="cp-pph21">
+        <div class="calc-card">
+          <div class="calc-head">
+            <div class="calc-ico"><i class="ti ti-user"></i></div>
+            <div><div class="calc-title">PPh 21 Individu</div><div class="calc-subtitle">Perhitungan tahunan — tarif progresif</div></div>
+          </div>
+          <div class="fg"><label>Penghasilan bruto per bulan (Rp)</label><input type="number" id="ph-bruto" placeholder="Contoh: 8000000"></div>
+          <div class="fg"><label>Status PTKP</label><div class="sw"><select id="ph-ptkp">
+            <option value="54000000">TK/0 — Lajang</option>
+            <option value="58500000">TK/1 / K/0</option>
+            <option value="63000000">TK/2 / K/1</option>
+            <option value="67500000">TK/3 / K/2</option>
+            <option value="72000000">K/3</option>
+          </select></div></div>
+          <div class="fg"><label>Biaya jabatan</label><div class="sw"><select id="ph-bj">
+            <option value="1">Ya — karyawan (max Rp 6 jt/tahun)</option>
+            <option value="0">Tidak — freelancer/non-karyawan</option>
+          </select></div></div>
+          <div class="fg"><label>Iuran pensiun / BPJS per bulan (Rp, opsional)</label><input type="number" id="ph-pensiun" placeholder="Contoh: 200000"></div>
+          <button class="btn-calc" onclick="hitungPPh21()"><i class="ti ti-calculator"></i> Hitung PPh 21</button>
+          <div class="res-box" id="res-pph21"></div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-head">
+            <div class="calc-ico" style="background:rgba(123,94,167,0.1);color:var(--mint)"><i class="ti ti-chart-bar"></i></div>
+            <div><div class="calc-title">Lapisan Tarif Progresif</div><div class="calc-subtitle">UU HPP No. 7/2021</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:4px;height:32px;background:var(--plum);border-radius:2px;flex-shrink:0"></div><div style="flex:1"><p style="font-size:0.78rem;color:var(--text2)">s.d. Rp 60 jt</p><p style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--plum)">5%</p></div></div>
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:4px;height:32px;background:var(--mint);border-radius:2px;flex-shrink:0"></div><div style="flex:1"><p style="font-size:0.78rem;color:var(--text2)">Rp 60 jt – Rp 250 jt</p><p style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--mint)">15%</p></div></div>
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:4px;height:32px;background:var(--rose);border-radius:2px;flex-shrink:0"></div><div style="flex:1"><p style="font-size:0.78rem;color:var(--text2)">Rp 250 jt – Rp 500 jt</p><p style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--rose)">25%</p></div></div>
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:4px;height:32px;background:var(--plum2);border-radius:2px;flex-shrink:0"></div><div style="flex:1"><p style="font-size:0.78rem;color:var(--text2)">Rp 500 jt – Rp 5 M</p><p style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--plum2)">30%</p></div></div>
+            <div style="display:flex;align-items:center;gap:10px"><div style="width:4px;height:32px;background:var(--violet2);border-radius:2px;flex-shrink:0"></div><div style="flex:1"><p style="font-size:0.78rem;color:var(--text2)">Di atas Rp 5 M</p><p style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--violet2)">35%</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PPN -->
+      <div class="calc-panel" id="cp-ppn">
+        <div class="calc-card" style="grid-column:1/-1">
+          <div class="calc-head">
+            <div class="calc-ico" style="background:rgba(192,111,160,0.12);color:var(--rose)"><i class="ti ti-receipt-2"></i></div>
+            <div><div class="calc-title">PPN 12% — Pajak Pertambahan Nilai</div><div class="calc-subtitle">PMK 131/2024 — berlaku 1 Januari 2025</div></div>
+          </div>
+          <div class="ppn-row">
+            <div>
+              <p style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--rose);margin-bottom:1rem;letter-spacing:0.06em">HITUNG PPN DARI NILAI TRANSAKSI</p>
+              <div class="fg"><label>Nilai transaksi (Rp)</label><input type="number" id="ppn-nilai" placeholder="Contoh: 1000000"></div>
+              <div style="margin-bottom:1rem;padding:0.75rem 1rem;background:var(--plum3);border:1px solid rgba(142,69,133,0.15);border-radius:var(--r8)">
+                <p style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text2);margin-bottom:4px">FORMULA (PMK 131/2024)</p>
+                <p style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--plum);line-height:1.7">DPP = 11/12 × Nilai Transaksi<br>PPN = 12% × DPP</p>
+              </div>
+              <button class="btn-calc" onclick="hitungPPN()"><i class="ti ti-calculator"></i> Hitung PPN</button>
+              <div class="res-box" id="res-ppn"></div>
+            </div>
+            <div>
+              <p style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--mint);margin-bottom:1rem;letter-spacing:0.06em">REKAP PPN MASUKAN/KELUARAN (PM/PK)</p>
+              <div class="fg"><label>Total PPN Keluaran (PK) bulan ini (Rp)</label><input type="number" id="pk-val" placeholder="Contoh: 5000000"></div>
+              <div class="fg"><label>Total PPN Masukan (PM) yang dapat dikreditkan (Rp)</label><input type="number" id="pm-val" placeholder="Contoh: 3000000"></div>
+              <button class="btn-calc" onclick="hitungPMPK()"><i class="ti ti-balance"></i> Hitung Kurang/Lebih Bayar</button>
+              <div class="res-box" id="res-pmpk"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PPH UNIFIKASI -->
+      <div class="calc-panel" id="cp-unifikasi">
+        <div class="calc-card" style="grid-column:1/-1">
+          <div class="calc-head">
+            <div class="calc-ico" style="background:rgba(142,69,133,0.1);color:var(--plum2)"><i class="ti ti-file-invoice"></i></div>
+            <div><div class="calc-title">PPh Unifikasi (PPh 23 / 26 / 4(2) / 15)</div><div class="calc-subtitle">Pemotongan / Pemungutan oleh Pemotong Pajak</div></div>
+          </div>
+          <div class="ppn-row">
+            <div>
+              <div class="fg"><label>Jenis PPh</label><div class="sw"><select id="uni-jenis" onchange="updateUniJenis()">
+                <option value="23div">PPh 23 — Dividen (15%)</option>
+                <option value="23bunga">PPh 23 — Bunga (15%)</option>
+                <option value="23royalti">PPh 23 — Royalti (15%)</option>
+                <option value="23sewa">PPh 23 — Sewa (2%)</option>
+                <option value="23jasa">PPh 23 — Jasa Teknik/Manajemen (2%)</option>
+                <option value="26">PPh 26 — WP Luar Negeri (20%)</option>
+                <option value="4_2sewa">PPh 4(2) — Sewa Tanah/Bangunan (10%)</option>
+                <option value="4_2deposito">PPh 4(2) — Bunga Deposito/Tabungan (20%)</option>
+                <option value="4_2hadiah">PPh 4(2) — Hadiah Undian (25%)</option>
+                <option value="15pelayaran">PPh 15 — Pelayaran DN (1.8%)</option>
+              </select></div></div>
+              <div class="fg"><label>Memiliki NPWP?</label><div class="sw"><select id="uni-npwp"><option value="1">Ya — ber-NPWP</option><option value="0">Tidak — tidak ber-NPWP (tarif 2×)</option></select></div></div>
+              <div class="fg"><label>Jumlah penghasilan bruto / DPP (Rp)</label><input type="number" id="uni-nilai" placeholder="Contoh: 50000000"></div>
+              <div id="uni-tarif-info" style="margin-bottom:1rem;padding:0.75rem 1rem;background:var(--plum3);border:1px solid rgba(142,69,133,0.15);border-radius:var(--r8)">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text2)">Tarif dasar: </span>
+                <span id="uni-tarif-val" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--plum)">15%</span>
+              </div>
+              <button class="btn-calc" onclick="hitungUnifikasi()"><i class="ti ti-calculator"></i> Hitung PPh Potput</button>
+              <div class="res-box" id="res-uni"></div>
+            </div>
+            <div style="background:var(--plum3);border:1px solid var(--border);border-radius:var(--r12);padding:1.5rem">
+              <p style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--plum2);margin-bottom:1rem;letter-spacing:0.06em">RINGKASAN TARIF</p>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem">
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">PPh 23 — Dividen, Bunga, Royalti</span><span style="font-family:'JetBrains Mono',monospace;color:var(--plum)">15%</span></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">PPh 23 — Sewa, Jasa</span><span style="font-family:'JetBrains Mono',monospace;color:var(--plum)">2%</span></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">PPh 26 — WP LN (tanpa P3B)</span><span style="font-family:'JetBrains Mono',monospace;color:var(--mint)">20%</span></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">PPh 4(2) — Sewa tanah/bangunan</span><span style="font-family:'JetBrains Mono',monospace;color:var(--rose)">10%</span></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">PPh 4(2) — Deposito/tabungan</span><span style="font-family:'JetBrains Mono',monospace;color:var(--rose)">20%</span></div>
+                <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">PPh 4(2) — Hadiah undian</span><span style="font-family:'JetBrains Mono',monospace;color:var(--plum2)">25%</span></div>
+                <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">PPh 15 — Pelayaran DN</span><span style="font-family:'JetBrains Mono',monospace;color:var(--violet2)">1.8%</span></div>
+              </div>
+              <div style="margin-top:1rem;padding:0.75rem;background:rgba(192,111,160,0.07);border:1px solid rgba(192,111,160,0.18);border-radius:var(--r8);font-size:0.78rem;color:var(--text2);line-height:1.6">
+                ⚠️ <strong style="color:var(--violet)">Tidak ber-NPWP?</strong> Tarif PPh 23 berlipat 2× (15%→30%, 2%→4%). PPh 26 tetap 20%.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UMKM -->
+      <div class="calc-panel" id="cp-umkm">
+        <div class="calc-card">
+          <div class="calc-head">
+            <div class="calc-ico" style="background:rgba(48,25,52,0.08);color:var(--violet2)"><i class="ti ti-building-store"></i></div>
+            <div><div class="calc-title">PPh Final UMKM</div><div class="calc-subtitle">PP 55/2022 — 0.5% dari omzet bruto</div></div>
+          </div>
+          <div class="fg"><label>Omzet bruto per bulan (Rp)</label><input type="number" id="umkm-omzet" placeholder="Contoh: 30000000"></div>
+          <div class="fg"><label>Jenis Wajib Pajak</label><div class="sw"><select id="umkm-jenis"><option value="op">Orang Pribadi (OP)</option><option value="badan">Badan (CV / Firma / PT)</option></select></div></div>
+          <button class="btn-calc" onclick="hitungUMKM()"><i class="ti ti-calculator"></i> Hitung PPh UMKM</button>
+          <div class="res-box" id="res-umkm"></div>
+        </div>
+        <div class="calc-card">
+          <div class="calc-head">
+            <div class="calc-ico" style="background:rgba(48,25,52,0.08);color:var(--violet2)"><i class="ti ti-info-circle"></i></div>
+            <div><div class="calc-title">Tentang PPh Final UMKM</div><div class="calc-subtitle">PP No. 55 Tahun 2022</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="padding:1rem;background:var(--plum3);border:1px solid var(--border);border-radius:var(--r8)">
+              <p style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text2);margin-bottom:6px">OMZET ≤ RP 500 JT/TAHUN (OP)</p>
+              <p style="font-size:0.85rem;font-weight:700;color:#2d9b6a">Tidak Kena Pajak ✓</p>
+              <p style="font-size:0.78rem;color:var(--text2);margin-top:4px">WP OP UMKM dengan omzet di bawah Rp 500 juta/tahun bebas PPh Final.</p>
+            </div>
+            <div style="padding:1rem;background:var(--plum3);border:1px solid var(--border);border-radius:var(--r8)">
+              <p style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text2);margin-bottom:6px">OMZET RP 500 JT – RP 4.8 M</p>
+              <p style="font-size:0.85rem;font-weight:700;color:var(--plum)">PPh 0.5% dari omzet bruto</p>
+              <p style="font-size:0.78rem;color:var(--text2);margin-top:4px">Dibayar tiap bulan, tidak perlu menghitung laba/rugi.</p>
+            </div>
+            <div style="padding:1rem;background:var(--plum3);border:1px solid var(--border);border-radius:var(--r8)">
+              <p style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text2);margin-bottom:6px">OMZET &gt; RP 4.8 M</p>
+              <p style="font-size:0.85rem;font-weight:700;color:var(--rose)">Wajib PPh Umum / Badan</p>
+              <p style="font-size:0.78rem;color:var(--text2);margin-top:4px">Tidak bisa lagi pakai PPh Final UMKM. Harus hitung laba net.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer"><i class="ti ti-info-circle"></i> Hasil kalkulator bersifat estimasi berdasarkan regulasi terkini. Untuk keperluan resmi, konsultasikan dengan konsultan pajak terdaftar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="page">
+  <div class="page-header">
+    <div class="container">
+      <h2 class="section-title">Panduan Lapor SPT Tahunan</h2>
+      <p class="section-sub">Ikuti langkah berikut untuk melaporkan SPT secara online via Coretax.</p>
+    </div>
+  </div>
+  <div class="page-body">
+    <div class="container">
+      <div class="tips-grid">
+        <div class="tip-card acid"><h4>⏰ Batas Waktu SPT PPh</h4><p>SPT Tahunan OP: <strong>31 Maret</strong>. SPT Tahunan Badan: <strong>30 April</strong>. Terlambat = denda Rp 100.000 (OP) atau Rp 1.000.000 (badan).</p></div>
+        <div class="tip-card pink"><h4>⏰ Batas Waktu SPT Masa PPN</h4><p>Batas waktu pelaporan SPT Masa PPN paling lambat akhir bulan berikutnya. Terlambat = denda Rp 500.000 per SPT.</p></div>
+        <div class="tip-card cyan"><h4>⏰ Batas Waktu SPT Masa PPh Unifikasi</h4><p>Batas waktu pelaporan SPT Masa PPh Unifikasi paling lambat tanggal 20 bulan berikutnya. Terlambat = denda Rp 100.000 per SPT.</p></div>
+      </div>
+      <div class="steps-wrap">
+        <div class="step"><div class="step-num">1</div><div class="step-card"><strong>Siapkan Dokumen Wajib</strong><p>NPWP, bukti potong 1721-A1 atau 1721-A2, daftar penghasilan, daftar harta &amp; utang per 31 Desember, serta EFIN dari KPP. Untuk UMKM: rekapan omzet per bulan.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-card"><strong>Login Coretax</strong><p>Kunjungi <strong>coretaxdjp.pajak.go.id</strong>Login menggunakan NPWP/NIK dan password.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-card"><strong>Pilih Modul SPT &amp; Jenis SPT</strong><p>Klik Menu SPT → Buat Konsep SPT → Pilih Jenis Pajak dan Jenis Formulir.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-card"><strong>Isi Data</strong><p>Masukkan rincian penghasilan neto, daftar harta, daftar hutang, dan anggota keluarga sesuai dengan bukti potong.</p></div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-card"><strong>Validasi &amp; Kirim</strong><p>Masukkan Kode Otorisasi DJP yang telah dibuat sebelumnya.</p></div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-card"><strong>Bayar Kekurangan Pajak (jika ada)</p></div></div>
+      </div>
+      <div class="info-banner">
+        <div class="info-ico"><i class="ti ti-headset"></i></div>
+        <div class="info-txt">Hubungi osaunnisa@students.undip.ac.id | febrinaaisyaharifani@students.undip.ac.id | gatara@students.undip.ac.id</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>SIPAJAK OFG</strong> &nbsp;·&nbsp; Bukan afiliasi resmi DJP &nbsp;·&nbsp; Informasi resmi: <a href="#">pajak.go.id</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab,[data-goto]').forEach(el=>{
+  el.addEventListener('click',()=>{
+    const t=el.dataset.page||el.dataset.goto;
+    if(!t)return;
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelector(`.tab[data-page="${t}"]`)?.classList.add('active');
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(t)?.classList.add('active');
+    window.scrollTo(0,0);
+  });
+});
+
+document.querySelectorAll('.accordion .acc-head').forEach(h=>{
+  h.addEventListener('click',()=>{
+    const a=h.parentElement;
+    const open=a.classList.contains('open');
+    document.querySelectorAll('.accordion').forEach(x=>x.classList.remove('open'));
+    if(!open)a.classList.add('open');
+  });
+});
+
+document.querySelectorAll('.ctab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.ctab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const target=t.dataset.calc;
+    document.querySelectorAll('.calc-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('cp-'+target)?.classList.add('active');
+  });
+});
+
+const fmt=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
+
+const TER_A=[
+  [5400000,0],[6200000,0.0025],[7500000,0.005],[10800000,0.01],[14400000,0.015],
+  [19800000,0.02],[26600000,0.025],[33500000,0.03],[43000000,0.04],[56000000,0.05],
+  [74000000,0.06],[95000000,0.08],[141000000,0.1],[162000000,0.12],[180000000,0.14],
+  [210000000,0.16],[250000000,0.18],[320000000,0.2],[Infinity,0.22]
+];
+const TER_B=[
+  [6200000,0],[7500000,0.0025],[10800000,0.005],[14400000,0.0075],[19800000,0.01],
+  [26600000,0.0125],[33500000,0.015],[43000000,0.02],[56000000,0.025],[74000000,0.03],
+  [95000000,0.04],[141000000,0.05],[162000000,0.06],[180000000,0.08],[210000000,0.1],
+  [250000000,0.12],[320000000,0.14],[Infinity,0.16]
+];
+const TER_C=[
+  [6600000,0],[7700000,0.0025],[11200000,0.005],[15000000,0.0075],[20800000,0.01],
+  [28000000,0.0125],[35400000,0.015],[45000000,0.02],[60000000,0.025],[79000000,0.03],
+  [106000000,0.04],[141000000,0.05],[162000000,0.06],[180000000,0.08],[210000000,0.1],
+  [250000000,0.12],[Infinity,0.14]
+];
+
+function getTERKategori(k){
+  if(['TK0','TK1','K0'].includes(k))return{tbl:TER_A,kat:'A'};
+  if(['TK2','TK3','K1','K2'].includes(k))return{tbl:TER_B,kat:'B'};
+  return{tbl:TER_C,kat:'C'};
+}
+function getTERRate(bruto,tbl){
+  for(let i=0;i<tbl.length;i++){if(bruto<=tbl[i][0])return tbl[i][1];}
+  return tbl[tbl.length-1][1];
+}
+
+function hitungTER(){
+  const bruto=parseFloat(document.getElementById('ter-bruto').value)||0;
+  const [ptkpKode,ptkpStr]=document.getElementById('ter-ptkp').value.split('|');
+  const ptkp=parseFloat(ptkpStr);
+  const bulan=parseInt(document.getElementById('ter-bulan').value);
+  const ytd=parseFloat(document.getElementById('ter-ytd').value)||0;
+  const {tbl,kat}=getTERKategori(ptkpKode);
+  const el=document.getElementById('res-ter');
+  const bln=['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  if(bulan!==12){
+    const rate=getTERRate(bruto,tbl);
+    const pph=Math.round(bruto*rate);
+    el.className='res-box show';
+    el.innerHTML=`<div class="res-row"><span class="res-lbl">Penghasilan bruto bulan ini</span><span class="res-val">${fmt(bruto)}</span></div>
+<div class="res-row"><span class="res-lbl">Kategori TER</span><span class="res-val">Kategori ${kat}</span></div>
+<div class="res-row"><span class="res-lbl">Tarif TER yang berlaku</span><span class="res-val">${(rate*100).toFixed(2)}%</span></div>
+<div class="res-total"><span class="res-total-lbl">PPh 21 Bulan ${bln[bulan]}</span><span class="res-total-val">${fmt(pph)}</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">≈ Tarif efektif</span><span class="res-val">${(bruto>0?(pph/bruto*100).toFixed(2):'0.00')}%</span></div>
+<div class="res-tag"><i class="ti ti-info-circle"></i> Metode TER (PMK 168/2023)</div>`;
+  } else {
+    const brutoTahunan=bruto*12;
+    const bj=Math.min(brutoTahunan*0.05,6000000);
+    const pkp=Math.max(0,Math.round((brutoTahunan-bj-ptkp)/1000)*1000);
+    let pphT=0,sisa=pkp;
+    for(const [b,t] of [[60e6,0.05],[190e6,0.15],[250e6,0.25],[4500e6,0.30],[Infinity,0.35]]){const k=Math.min(sisa,b);pphT+=k*t;sisa-=k;if(sisa<=0)break;}
+    const pphDes=Math.max(0,Math.round(pphT-ytd));
+    el.className='res-box show';
+    el.innerHTML=`<div class="res-row"><span class="res-lbl">PPh 21 tahunan (progresif)</span><span class="res-val">${fmt(pphT)}</span></div>
+<div class="res-row"><span class="res-lbl">Total PPh dipotong Jan–Nov</span><span class="res-val">${fmt(ytd)}</span></div>
+<div class="res-total"><span class="res-total-lbl">PPh 21 Desember (pelunasan)</span><span class="res-total-val">${fmt(pphDes)}</span></div>
+<div class="res-tag"><i class="ti ti-info-circle"></i> Metode progresif normal — Desember</div>`;
+  }
+}
+
+function hitungPPh21(){
+  const bruto=parseFloat(document.getElementById('ph-bruto').value)||0;
+  const ptkp=parseFloat(document.getElementById('ph-ptkp').value);
+  const useBJ=document.getElementById('ph-bj').value==='1';
+  const pensiun=(parseFloat(document.getElementById('ph-pensiun').value)||0)*12;
+  const brutoT=bruto*12;
+  const bj=useBJ?Math.min(brutoT*0.05,6000000):0;
+  const pkp=Math.max(0,Math.round((brutoT-bj-pensiun-ptkp)/1000)*1000);
+  let pajak=0,sisa=pkp;
+  for(const [b,t] of [[60e6,0.05],[190e6,0.15],[250e6,0.25],[4500e6,0.30],[Infinity,0.35]]){const k=Math.min(sisa,b);pajak+=k*t;sisa-=k;if(sisa<=0)break;}
+  const el=document.getElementById('res-pph21');
+  el.className='res-box show';
+  el.innerHTML=`<div class="res-row"><span class="res-lbl">Penghasilan bruto / tahun</span><span class="res-val">${fmt(brutoT)}</span></div>
+${useBJ?`<div class="res-row"><span class="res-lbl">Biaya jabatan</span><span class="res-val">(${fmt(bj)})</span></div>`:''}
+${pensiun>0?`<div class="res-row"><span class="res-lbl">Iuran pensiun/BPJS</span><span class="res-val">(${fmt(pensiun)})</span></div>`:''}
+<div class="res-row"><span class="res-lbl">PTKP</span><span class="res-val">(${fmt(ptkp)})</span></div>
+<div class="res-row"><span class="res-lbl">Penghasilan Kena Pajak</span><span class="res-val">${fmt(pkp)}</span></div>
+<div class="res-total"><span class="res-total-lbl">PPh 21 / tahun</span><span class="res-total-val">${fmt(pajak)}</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">≈ Per bulan</span><span class="res-val">${fmt(pajak/12)}</span></div>
+<div class="res-row"><span class="res-lbl">≈ Tarif efektif</span><span class="res-val">${brutoT>0?(pajak/brutoT*100).toFixed(2):'0.00'}%</span></div>`;
+}
+
+function hitungPPN(){
+  const nilai=parseFloat(document.getElementById('ppn-nilai').value)||0;
+  const dpp=Math.round(nilai*11/12);
+  const ppn=Math.round(dpp*0.12);
+  const el=document.getElementById('res-ppn');
+  el.className='res-box show';
+  el.innerHTML=`<div class="res-row"><span class="res-lbl">Nilai transaksi</span><span class="res-val">${fmt(nilai)}</span></div>
+<div class="res-row"><span class="res-lbl">DPP (11/12 × nilai transaksi)</span><span class="res-val">${fmt(dpp)}</span></div>
+<div class="res-row"><span class="res-lbl">Tarif PPN</span><span class="res-val">12%</span></div>
+<div class="res-total"><span class="res-total-lbl">PPN Terutang</span><span class="res-total-val">${fmt(ppn)}</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">Total tagihan (nilai + PPN)</span><span class="res-val">${fmt(nilai+ppn)}</span></div>`;
+}
+
+function hitungPMPK(){
+  const pk=parseFloat(document.getElementById('pk-val').value)||0;
+  const pm=parseFloat(document.getElementById('pm-val').value)||0;
+  const s=pk-pm;
+  const el=document.getElementById('res-pmpk');
+  el.className='res-box show';
+  el.innerHTML=`<div class="res-row"><span class="res-lbl">PPN Keluaran (PK)</span><span class="res-val">${fmt(pk)}</span></div>
+<div class="res-row"><span class="res-lbl">PPN Masukan (PM)</span><span class="res-val">${fmt(pm)}</span></div>
+<div class="res-total${s<0?' green':''}"><span class="res-total-lbl">${s>=0?'Kurang Bayar':'Lebih Bayar (Restitusi)'}</span><span class="res-total-val">${fmt(Math.abs(s))}</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">Status</span><span class="res-val" style="color:${s>=0?'var(--rose)':'#2d9b6a'}">${s>=0?'Harus disetor ke kas negara':'Dapat diminta restitusi / dikompensasi'}</span></div>`;
+}
+
+const TARIF_UNI={
+  '23div':{tarif:0.15,nama:'Dividen'},'23bunga':{tarif:0.15,nama:'Bunga'},
+  '23royalti':{tarif:0.15,nama:'Royalti'},'23sewa':{tarif:0.02,nama:'Sewa (non-tanah/bangunan)'},
+  '23jasa':{tarif:0.02,nama:'Jasa Teknik/Manajemen/Konsultan'},
+  '26':{tarif:0.20,nama:'Penghasilan WP Luar Negeri'},
+  '4_2sewa':{tarif:0.10,nama:'Sewa Tanah/Bangunan'},
+  '4_2deposito':{tarif:0.20,nama:'Bunga Deposito/Tabungan'},
+  '4_2hadiah':{tarif:0.25,nama:'Hadiah Undian'},
+  '15pelayaran':{tarif:0.018,nama:'Pelayaran DN'}
+};
+function updateUniJenis(){
+  const obj=TARIF_UNI[document.getElementById('uni-jenis').value];
+  document.getElementById('uni-tarif-val').textContent=(obj.tarif*100).toFixed(1)+'%';
+}
+function hitungUnifikasi(){
+  const jenis=document.getElementById('uni-jenis').value;
+  const npwp=document.getElementById('uni-npwp').value==='1';
+  const nilai=parseFloat(document.getElementById('uni-nilai').value)||0;
+  const obj=TARIF_UNI[jenis];
+  const pakai2x=!npwp&&jenis.startsWith('23');
+  const rate=pakai2x?obj.tarif*2:obj.tarif;
+  const pph=Math.round(nilai*rate);
+  const el=document.getElementById('res-uni');
+  el.className='res-box show';
+  el.innerHTML=`<div class="res-row"><span class="res-lbl">Objek pemotongan</span><span class="res-val">${obj.nama}</span></div>
+<div class="res-row"><span class="res-lbl">Nilai bruto / DPP</span><span class="res-val">${fmt(nilai)}</span></div>
+<div class="res-row"><span class="res-lbl">Tarif${pakai2x?' (×2, no NPWP)':''}</span><span class="res-val">${(rate*100).toFixed(1)}%</span></div>
+<div class="res-total"><span class="res-total-lbl">PPh Dipotong</span><span class="res-total-val">${fmt(pph)}</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">Penghasilan bersih penerima</span><span class="res-val">${fmt(nilai-pph)}</span></div>
+${pakai2x?`<div class="res-tag" style="background:rgba(192,111,160,0.08);color:var(--rose);border-color:rgba(192,111,160,0.2)"><i class="ti ti-alert-triangle"></i> Tarif 2× karena tidak ber-NPWP</div>`:''}`;
+}
+
+function hitungUMKM(){
+  const omzet=parseFloat(document.getElementById('umkm-omzet').value)||0;
+  const jenis=document.getElementById('umkm-jenis').value;
+  const omzetT=omzet*12;
+  const el=document.getElementById('res-umkm');
+  if(jenis==='op'&&omzetT<=500e6){
+    el.className='res-box show';
+    el.innerHTML=`<div class="res-total green"><span class="res-total-lbl">Status PPh</span><span class="res-total-val" style="font-size:1rem">Tidak Kena Pajak ✓</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">Omzet tahunan</span><span class="res-val">${fmt(omzetT)}</span></div>
+<div class="res-row"><span class="res-lbl">Batas bebas PPh OP</span><span class="res-val">Rp 500.000.000</span></div>`;
+    return;
+  }
+  if(omzetT>4.8e9){
+    el.className='res-box show';
+    el.innerHTML=`<div class="res-total" style="background:rgba(192,111,160,0.08);border-color:rgba(192,111,160,0.2)"><span class="res-total-lbl" style="color:rgba(192,111,160,0.8)">Omzet Melebihi Batas</span><span class="res-total-val" style="color:var(--rose);font-size:1rem">Tidak dapat PPh Final</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">Omzet tahunan</span><span class="res-val">${fmt(omzetT)}</span></div>
+<div class="res-row"><span class="res-lbl">Batas PPh Final UMKM</span><span class="res-val">Rp 4.800.000.000</span></div>`;
+    return;
+  }
+  const pB=omzet*0.005,pT=omzetT*0.005;
+  el.className='res-box show';
+  el.innerHTML=`<div class="res-row"><span class="res-lbl">Omzet per bulan</span><span class="res-val">${fmt(omzet)}</span></div>
+<div class="res-row"><span class="res-lbl">Omzet per tahun</span><span class="res-val">${fmt(omzetT)}</span></div>
+<div class="res-row"><span class="res-lbl">Tarif PPh Final</span><span class="res-val">0,5%</span></div>
+<div class="res-total"><span class="res-total-lbl">PPh UMKM / bulan</span><span class="res-total-val">${fmt(pB)}</span></div>
+<div class="res-row" style="margin-top:6px"><span class="res-lbl">≈ Per tahun</span><span class="res-val">${fmt(pT)}</span></div>`;
+}
+
+document.getElementById('ter-bulan').value=new Date().getMonth()+1;
+</script>
+</body>
+</html>
